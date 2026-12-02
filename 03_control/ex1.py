@@ -1,29 +1,32 @@
-# 비트 연산자
-a = 5           # 0000 0101
-b = 3           # 0000 0011
+# 조건문 : if문, match문(3.10이상)
 
-print(a & b)    # 0000 0001
-print(a | b)    # 0000 0111
-print(a ^ b)    # 0000 0110
-print(a << b)   # 5 -> 10 -> 20 -> 40
-print(40 >> b)  # 5
-print(-a)       # 1111 1010 -> 0000 0110 (-6)
+age = 17
 
-# 멤버십 연산자
-print("a" in "apple")
-print(3 in [1, 2, 3])
+if age >= 18:
+    print("성년")
+else:
+    print("미성년")
 
-# 삼항 연산자
-# int max = a > b ? a : b
-max = a if a > b else b
-
-# a기 짝수면 "짝수", 홀수면 "홀수"
-print("짝수" if a % 2 == 0 else "홀수")
-
-# 90점 이상이면 A
-# 80전 이상이면 B
-# 70점 이상이면 C
-# 70점 미만이면 D
 score = 85
-print("A" if score >= 90 else "B" if score >=
-      80 else "C" if score >= 70 else "D")
+
+if score >= 90:
+    print("A")
+elif score >= 80:
+    print("B")
+elif score >= 70:
+    print("C")
+else:
+    print("D")
+
+# match문
+grade = "A"
+
+match grade:
+    case "A":
+        print("우수")   # break 안 씀
+    case "B":
+        print("양호")
+    case "C" | "D":
+        print("보통")
+    case _:     # default에 해당
+        print("알 수 없음")
